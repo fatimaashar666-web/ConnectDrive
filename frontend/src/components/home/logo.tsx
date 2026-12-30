@@ -13,7 +13,7 @@ export default function Logo({ variant = "default" }: LogoProps) {
       </div>
 
       <span className={`text-[21px] font-bold tracking-tight ${variant === "inverse" ? "text-white" : "text-slate-950"}`}>
-        Connect<span className="text-violet-700"> Drive</span>
+        Connect<span className="text-blue-700"> Drive</span>
       </span>
     </Link>
   );
