@@ -9,10 +9,11 @@ if (!API_BASE_URL) {
 
 export const api = axios.create({
   baseURL: API_BASE_URL,
-  withCredentials: true,  // Sends HttpOnly cookies with every request
+  withCredentials: true,
   headers: {
     "Content-Type": "application/json",
     "X-Requested-With": "XMLHttpRequest",
+    "X-Auth-Transport": "cookie",
   },
 });
 
