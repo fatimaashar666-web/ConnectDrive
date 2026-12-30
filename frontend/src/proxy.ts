@@ -110,9 +110,9 @@ export async function proxy(request: NextRequest) {
       }
     );
 
-    if (response.status === 401 || response.status === 403) {
-      return isProtected ? redirectToLogin(request) : NextResponse.next();
-    }
+    //if (response.status === 401 || response.status === 403) {
+    //  return isProtected ? redirectToLogin(request) : NextResponse.next();
+    //}
 
     if (!response.ok) {
       if (isProtected) {

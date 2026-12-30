@@ -213,7 +213,7 @@ Open `http://localhost:3000`.
 
 ## Environment Variables
 
-### Frontend
+### Frontend Variables
 
 | Variable | Description |
 | --- | --- |
@@ -222,7 +222,7 @@ Open `http://localhost:3000`.
 | `NEXT_PUBLIC_IN_APP_EXTERNAL_ID` | Test external identity used by SDK integration screens |
 | `NEXT_PUBLIC_IN_APP_SDK_URL` | URL for the embeddable browser SDK |
 
-### Backend
+### Backend Variables
 
 | Variable | Description |
 | --- | --- |
@@ -372,7 +372,7 @@ When disabled, campaign processing must be started or scheduled separately for p
 
 ## Production Deployment
 
-### Frontend
+### Production Frontend
 
 1. Set `NEXT_PUBLIC_API_URL` to the public backend `/api/v1` URL.
 2. Build and start the application:
@@ -384,7 +384,7 @@ When disabled, campaign processing must be started or scheduled separately for p
    npm run start
    ```
 
-### Backend
+### Production Backend
 
 1. Configure PostgreSQL and all required provider secrets.
 2. Set `FRONTEND_URL`, `CORS_ORIGINS`, `BACKEND_URL`, and OAuth callback URLs to production origins.
