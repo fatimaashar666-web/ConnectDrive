@@ -53,7 +53,10 @@ class Settings(BaseSettings):
 
     #Push Provider
     PUSH_PROVIDER: str = "webpush"
-     
+
+    # environment
+    ENVIRONMENT: str = "development"
+
     #Web Push / VAPID
     WEB_PUSH_VAPID_PUBLIC_KEY: str | None = None
     WEB_PUSH_VAPID_PRIVATE_KEY: str | None = None

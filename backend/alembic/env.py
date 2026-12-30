@@ -1,5 +1,6 @@
 import asyncio
 import selectors
+import sys
 from logging.config import fileConfig
 
 from alembic import context
@@ -8,51 +9,55 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from app.core.config import settings
 from app.db.base import Base
-from app.models import (User,
-                        Organization,
-                        OrganizationMember,
-                        OrganizationInvite,
-                        App,
-                        AuthSession,
-                        ApiKey,
-                        AuditLog,
-                        Contact,
-                        ContactIdentity,
-                        Tag,
-                        Subscription,
-                        ContactTag,
-                        EventDefinition,
-                        Event,
-                        Segment,
-                        SegmentRule,
-                        Template,
-                        Campaign,
-                        CampaignRun,
-                        CampaignRecipient,
-                        DeliveryAttempt,
-                        EmailVerificationToken,
-                        PasswordResetToken,
-                        RevokedAccessToken,
-                        OutboxEvent,
-                        )
 
+from app.models import (
+    User,
+    Organization,
+    OrganizationMember,
+    OrganizationInvite,
+    App,
+    AuthSession,
+    ApiKey,
+    AuditLog,
+    Contact,
+    ContactIdentity,
+    Tag,
+    Subscription,
+    ContactTag,
+    EventDefinition,
+    Event,
+    Segment,
+    SegmentRule,
+    Template,
+    Campaign,
+    CampaignRun,
+    CampaignRecipient,
+    DeliveryAttempt,
+    EmailVerificationToken,
+    PasswordResetToken,
+    RevokedAccessToken,
+    OutboxEvent,
+)
 
 
 # Alembic configuration
 config = context.config
 
+
 # Configure logging
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-# Read database URL from .env
+
+# Read database URL from application settings.
 # Escape percent signs for ConfigParser compatibility.
 config.set_main_option(
     "sqlalchemy.url",
     settings.DATABASE_URL.replace("%", "%%"),
 )
 
-# SQLAlchemy metadata for future model migrations
+
+# SQLAlchemy metadata
 target_metadata = Base.metadata
 
 
@@ -95,21 +100,26 @@ async def run_async_migrations() -> None:
         poolclass=pool.NullPool,
     )
 
-    async with connectable.connect() as connection:
-        await connection.run_sync(do_run_migrations)
+    try:
+        async with connectable.connect() as connection:
+            await connection.run_sync(do_run_migrations)
 
-    await connectable.dispose()
+    finally:
+        await connectable.dispose()
 
 
 def run_migrations_online() -> None:
-    """Run migrations using a compatible Windows event loop."""
+    """Run migrations with Windows-compatible event loop."""
 
-    asyncio.run(
-        run_async_migrations(),
-        loop_factory=lambda: asyncio.SelectorEventLoop(
-            selectors.SelectSelector()
-        ),
-    )
+    if sys.platform == "win32":
+        asyncio.run(
+            run_async_migrations(),
+            loop_factory=lambda: asyncio.SelectorEventLoop(
+                selectors.SelectSelector()
+            ),
+        )
+    else:
+        asyncio.run(run_async_migrations())
 
 
 if context.is_offline_mode():
