@@ -139,13 +139,13 @@ function VerifyEmailContent() {
         <Logo />
       </div>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 sm:p-8">
+      <section className="rounded-2xl border border-violet-700/20 bg-white p-6 shadow-xl shadow-slate-900/10 dark:border-slate-800 dark:bg-slate-900 sm:p-8">
         <header className="mb-7 text-center">
           <div
-            className={`mx-auto mb-5 flex size-12 items-center justify-center rounded-xl ${
+            className={`mx-auto mb-5 flex size-12 items-center justify-center rounded-2xl ${
               isVerified
-                ? "bg-emerald-50 text-emerald-600"
-                : "bg-blue-50 text-blue-600"
+                ? "bg-emerald-50 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-300"
+                : "bg-violet-50 text-violet-700 dark:bg-violet-500/10 dark:text-violet-300"
             }`}
           >
             {isVerified ? (
@@ -154,14 +154,14 @@ function VerifyEmailContent() {
               <Mail size={22} aria-hidden="true" />
             )}
           </div>
-          <h1 className="text-3xl font-semibold tracking-tight text-slate-950">
+          <h1 className="text-3xl font-semibold tracking-tight text-slate-950 dark:text-white">
             {status === "loading"
               ? "Verifying your email"
               : isVerified
                 ? "Email verified"
                 : "Verify your email"}
           </h1>
-          <p className="mt-2 text-base leading-6 text-slate-600">
+          <p className="mt-2 text-base leading-6 text-slate-600 dark:text-slate-400">
             {status === "loading"
               ? "Please wait while we confirm your email address."
               : isVerified
@@ -169,7 +169,7 @@ function VerifyEmailContent() {
                 : "Use the link in your email, or request a new verification email."}
           </p>
           {email && (
-            <p className="mt-3 break-all text-sm font-medium text-slate-700">
+            <p className="mt-3 break-all rounded-lg bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700 dark:bg-slate-800 dark:text-slate-200">
               {email}
             </p>
           )}
@@ -177,7 +177,7 @@ function VerifyEmailContent() {
 
         {status === "loading" && (
           <div className="flex justify-center py-3" role="status" aria-label="Verifying">
-            <LoaderCircle className="animate-spin text-blue-600" size={24} aria-hidden="true" />
+            <LoaderCircle className="animate-spin text-violet-700 dark:text-violet-300" size={24} aria-hidden="true" />
           </div>
         )}
 
@@ -186,8 +186,8 @@ function VerifyEmailContent() {
             role={visibleFeedback.type === "error" ? "alert" : "status"}
             className={`mb-5 flex items-start gap-3 rounded-xl border p-3 text-sm ${
               visibleFeedback.type === "error"
-                ? "border-red-200 bg-red-50 text-red-800"
-                : "border-emerald-200 bg-emerald-50 text-emerald-900"
+                ? "border-red-200 bg-red-50 text-red-800 dark:border-red-500/20 dark:bg-red-500/10 dark:text-red-300"
+                : "border-emerald-200 bg-emerald-50 text-emerald-900 dark:border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-300"
             }`}
           >
             {visibleFeedback.type === "error" ? (
@@ -204,7 +204,7 @@ function VerifyEmailContent() {
             <div>
               <label
                 htmlFor="verification-email"
-                className="mb-2 block text-sm font-medium text-slate-800"
+                className="mb-2 block text-sm font-medium text-slate-800 dark:text-slate-200"
               >
                 Account email
               </label>
@@ -225,14 +225,14 @@ function VerifyEmailContent() {
                   onChange={(event) => setEditedEmail(event.target.value)}
                   disabled={isResending}
                   placeholder="you@example.com"
-                  className="h-12 w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10 disabled:opacity-60"
+                  className="h-12 w-full rounded-xl border border-slate-300 bg-white pl-10 pr-3 text-base text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-violet-600 focus:ring-4 focus:ring-violet-600/10 disabled:opacity-60 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:placeholder:text-slate-500"
                 />
               </div>
             </div>
             <button
               type="submit"
               disabled={isResending || !email.trim()}
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 text-base font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-violet-700 px-4 text-base font-semibold text-white shadow-lg shadow-violet-700/20 transition hover:bg-violet-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700 disabled:cursor-not-allowed disabled:opacity-60 dark:bg-violet-600 dark:hover:bg-violet-500"
             >
               {isResending ? "Sending email…" : "Resend verification email"}
             </button>
@@ -242,7 +242,7 @@ function VerifyEmailContent() {
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm">
           <Link
             href={isVerified ? "/login" : "/register"}
-            className="inline-flex items-center gap-2 font-semibold text-blue-700 underline-offset-4 hover:underline"
+            className="inline-flex items-center gap-2 font-semibold text-violet-700 underline-offset-4 hover:underline dark:text-violet-300"
           >
             <ArrowLeft size={16} aria-hidden="true" />
             {isVerified ? "Go to login" : "Back to registration"}
@@ -250,7 +250,7 @@ function VerifyEmailContent() {
           {!isVerified && (
             <Link
               href="/login"
-              className="font-semibold text-slate-600 underline-offset-4 hover:text-blue-700 hover:underline"
+              className="font-semibold text-slate-600 underline-offset-4 hover:text-violet-700 hover:underline dark:text-slate-400 dark:hover:text-violet-300"
             >
               Log in
             </Link>
@@ -265,9 +265,9 @@ export default function VerifyEmail() {
   return (
     <Suspense
       fallback={
-        <main className="mx-auto w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-xl shadow-slate-900/5">
-          <LoaderCircle className="mx-auto animate-spin text-blue-600" size={24} aria-hidden="true" />
-          <p className="mt-3 text-sm text-slate-600">Loading verification…</p>
+        <main className="mx-auto w-full max-w-md rounded-2xl border border-violet-700/20 bg-white p-8 text-center shadow-xl shadow-slate-900/10 dark:border-slate-800 dark:bg-slate-900">
+          <LoaderCircle className="mx-auto animate-spin text-violet-700 dark:text-violet-300" size={24} aria-hidden="true" />
+          <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">Loading verification…</p>
         </main>
       }
     >
