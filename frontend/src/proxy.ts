@@ -82,9 +82,9 @@ export async function proxy(request: NextRequest) {
   }
 
   const accessToken = request.cookies.get("access_token")?.value;
-  if (!accessToken) {
-    return isProtected ? redirectToLogin(request) : NextResponse.next();
-  }
+  //if (!accessToken) {
+  //  return isProtected ? redirectToLogin(request) : NextResponse.next();
+  //}
 
   if (!API_BASE_URL) {
     if (isProtected) {
