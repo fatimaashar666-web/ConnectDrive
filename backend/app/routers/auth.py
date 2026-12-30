@@ -512,7 +512,10 @@ async def login(
 
     db.add(auth_session)
     await db.commit()
-
+    print(
+        "AUTH TRANSPORT:",
+        repr(request.headers.get("X-Auth-Transport"))
+    )
     if request.headers.get("X-Auth-Transport") == "cookie":
         csrf_token = set_auth_cookies(
             response,

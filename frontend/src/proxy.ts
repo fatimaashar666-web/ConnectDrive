@@ -37,14 +37,14 @@ function isProtectedPath(pathname: string) {
   return PROTECTED_PREFIXES.some((prefix) => matchesPath(pathname, prefix));
 }
 
-/* function redirectToLogin(request: NextRequest) {
+function redirectToLogin(request: NextRequest) {
     const loginUrl = new URL("/login", request.url);
     loginUrl.searchParams.set(
     "from",
     `${request.nextUrl.pathname}${request.nextUrl.search}`
     );
     return NextResponse.redirect(loginUrl);
-  }*/
+  }
 
 function getSafeReturnPath(request: NextRequest) {
   const requestedPath = request.nextUrl.searchParams.get("from");
@@ -82,9 +82,9 @@ export async function proxy(request: NextRequest) {
   }
 
   const accessToken = request.cookies.get("access_token")?.value;
-  //if (!accessToken) {
-  //  return isProtected ? redirectToLogin(request) : NextResponse.next();
-  //}
+  if (!accessToken) {
+    return isProtected ? redirectToLogin(request) : NextResponse.next();
+  }
 
   if (!API_BASE_URL) {
     if (isProtected) {
@@ -110,9 +110,9 @@ export async function proxy(request: NextRequest) {
       }
     );
 
-    //if (response.status === 401 || response.status === 403) {
-    //  return isProtected ? redirectToLogin(request) : NextResponse.next();
-    //}
+  if (response.status === 401 || response.status === 403) {
+    return isProtected ? redirectToLogin(request) : NextResponse.next();
+  }
 
     if (!response.ok) {
       if (isProtected) {
