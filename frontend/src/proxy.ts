@@ -37,14 +37,14 @@ function isProtectedPath(pathname: string) {
   return PROTECTED_PREFIXES.some((prefix) => matchesPath(pathname, prefix));
 }
 
-function redirectToLogin(request: NextRequest) {
-  const loginUrl = new URL("/login", request.url);
-  loginUrl.searchParams.set(
+/* function redirectToLogin(request: NextRequest) {
+    const loginUrl = new URL("/login", request.url);
+    loginUrl.searchParams.set(
     "from",
     `${request.nextUrl.pathname}${request.nextUrl.search}`
-  );
-  return NextResponse.redirect(loginUrl);
-}
+    );
+    return NextResponse.redirect(loginUrl);
+  }*/
 
 function getSafeReturnPath(request: NextRequest) {
   const requestedPath = request.nextUrl.searchParams.get("from");
