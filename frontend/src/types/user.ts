@@ -1,3 +1,4 @@
+
 // Data sent when registering a new user
 export interface UserRegister {
   full_name: string;
@@ -5,6 +6,7 @@ export interface UserRegister {
   password: string;
 }
 
+// User returned after registration
 export interface RegisteredUserResponse {
   id: string;
   email: string;
@@ -37,13 +39,7 @@ export interface UserResponse {
   updated_at: string;
 }
 
-// Tokens returned after successful authentication
-export interface TokenResponse {
-  access_token: string;
-  refresh_token: string;
-  token_type: string;
-}
-
+// Cookie-based login response
 export interface CookieLoginResponse {
   message: string;
   token_type: string;
@@ -51,7 +47,22 @@ export interface CookieLoginResponse {
   csrf_token: string;
 }
 
-// Data sent to refresh an access token
+// Cookie-based refresh response
+export interface CookieRefreshResponse {
+  message: string;
+  csrf_token: string;
+}
+
+// Token-based authentication response.
+// Retain only if you still use token-based authentication.
+export interface TokenResponse {
+  access_token: string;
+  refresh_token: string;
+  token_type: string;
+}
+
+// Token-based refresh request.
+// Retain only if another part of your application uses it.
 export interface RefreshTokenRequest {
   refresh_token: string;
 }

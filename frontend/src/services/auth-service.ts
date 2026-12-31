@@ -1,4 +1,9 @@
-import { api } from "@/lib/api";
+
+import {
+  api,
+  saveCsrfToken,
+  clearCsrfToken,
+} from "@/lib/api";
 
 import type {
   UserRegister,
@@ -7,27 +12,73 @@ import type {
   UserUpdate,
   RegisterResponse,
   CookieLoginResponse,
-  TokenResponse,
-  RefreshTokenRequest
+  CookieRefreshResponse,
 } from "@/types/user";
 
-export async function registerUser(data: UserRegister): Promise<RegisterResponse> {
-  const response = await api.post<RegisterResponse>("/auth/register", data);
+export async function registerUser(
+  data: UserRegister
+): Promise<RegisterResponse> {
+  const response = await api.post<RegisterResponse>(
+    "/auth/register",
+    data
+  );
+
   return response.data;
 }
 
-export async function loginUser(data: UserLogin): Promise<CookieLoginResponse> {
+export async function loginUser(
+  data: UserLogin
+): Promise<CookieLoginResponse> {
   const body = new URLSearchParams({
     username: data.email.trim().toLowerCase(),
     password: data.password,
   });
-  const response = await api.post<CookieLoginResponse>("/auth/login", body, {
-    headers: {
-      "Content-Type": "application/x-www-form-urlencoded",
-      "X-Auth-Transport": "cookie",
-    },
-  });
+
+  const response = await api.post<CookieLoginResponse>(
+    "/auth/login",
+    body,
+    {
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+        "X-Auth-Transport": "cookie",
+      },
+    }
+  );
+
+  if (!response.data.csrf_token) {
+    throw new Error(
+      "Login succeeded, but the server did not return a CSRF token."
+    );
+  }
+
+  saveCsrfToken(response.data.csrf_token);
+
   return response.data;
+}
+
+export async function getCurrentUser(): Promise<UserResponse> {
+  const response = await api.get<UserResponse>("/users/profile");
+
+  return response.data;
+}
+
+export async function updateCurrentUser(
+  data: UserUpdate
+): Promise<UserResponse> {
+  const response = await api.patch<UserResponse>(
+    "/users/profile",
+    data
+  );
+
+  return response.data;
+}
+
+export async function logoutUser(): Promise<void> {
+  try {
+    await api.post("/auth/logout");
+  } finally {
+    clearCsrfToken();
+  }
 }
 
 export async function requestPasswordReset(
@@ -47,7 +98,10 @@ export async function resetPassword(
 ): Promise<{ message: string }> {
   const response = await api.post<{ message: string }>(
     "/auth/reset-password",
-    { token, new_password: newPassword }
+    {
+      token,
+      new_password: newPassword,
+    }
   );
 
   return response.data;
@@ -58,7 +112,9 @@ export async function verifyEmail(
 ): Promise<{ message: string }> {
   const response = await api.get<{ message: string }>(
     "/auth/verify-email",
-    { params: { token } }
+    {
+      params: { token },
+    }
   );
 
   return response.data;
@@ -67,22 +123,22 @@ export async function verifyEmail(
 export async function resendVerificationEmail(
   email: string
 ): Promise<string> {
-  const response = await api.post<{message: string;}>("/auth/resend-verification", { email });
+  const response = await api.post<{ message: string }>(
+    "/auth/resend-verification",
+    { email }
+  );
 
   return response.data.message;
-}
-
-//get the currently authenticated user
-export async function getCurrentUser(): Promise<UserResponse> {
-  const response = await api.get<UserResponse>("/users/profile");
-
-  return response.data;
 }
 
 export async function updateMyProfile(
   data: UserUpdate
 ): Promise<UserResponse> {
-  const response = await api.patch<UserResponse>("/users/me", data);
+  const response = await api.patch<UserResponse>(
+    "/users/me",
+    data
+  );
+
   return response.data;
 }
 
@@ -94,27 +150,31 @@ export async function changeMyPassword(data: {
     "/auth/me/change-password",
     data
   );
+
   return response.data;
 }
 
-export async function sendMyVerificationEmail(): Promise<{ message: string }> {
+export async function sendMyVerificationEmail(): Promise<{
+  message: string;
+}> {
   const response = await api.post<{ message: string }>(
     "/users/me/send-verification"
   );
+
   return response.data;
 }
 
-// Refresh the access token
-export async function refreshAccessToken(data: RefreshTokenRequest): Promise<TokenResponse> {
-  const response = await api.post<TokenResponse>(
+// Cookie-based refresh
+
+export async function refreshAccessToken(): Promise<CookieRefreshResponse> {
+  const response = await api.post<CookieRefreshResponse>(
     "/auth/refresh",
-    data
+    undefined
   );
 
-  return response.data;
-}
+  if (response.data.csrf_token) {
+    saveCsrfToken(response.data.csrf_token);
+  }
 
-// Log out
-export async function logoutUser(): Promise<void> {
-  await api.post("/auth/logout");
+  return response.data;
 }
