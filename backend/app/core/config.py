@@ -1,4 +1,5 @@
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -44,9 +45,18 @@ class Settings(BaseSettings):
     REFRESH_COOKIE_NAME: str = "refresh_token"
     CSRF_COOKIE_NAME: str = "csrf_token"
 
-    COOKIE_SECURE: bool = False
+    COOKIE_SECURE: bool = True
     COOKIE_SAMESITE: str = "lax"
     COOKIE_DOMAIN: str | None = None
+
+    @field_validator("COOKIE_DOMAIN", mode="before")
+    @classmethod
+    def normalize_cookie_domain(cls, value: object) -> object:
+        # Railway variables are often set to the literal text "none" to mean
+        # unset. Browsers interpret Domain=none as an invalid cookie domain.
+        if isinstance(value, str) and value.strip().lower() in {"", "none", "null"}:
+            return None
+        return value
     
     #Identity Verification
     ALLOW_TEST_IDENTITY_VERIFICATION: bool = False
@@ -55,7 +65,7 @@ class Settings(BaseSettings):
     PUSH_PROVIDER: str = "webpush"
 
     # environment
-    ENVIRONMENT: str = "development"
+    ENVIRONMENT: str = "production"
 
     #Web Push / VAPID
     WEB_PUSH_VAPID_PUBLIC_KEY: str | None = None
