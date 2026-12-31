@@ -28,10 +28,10 @@ class Settings(BaseSettings):
     VEEVO_SMS_WEBHOOK_SECRET: str | None = None
     
     #Application URLs
-    FRONTEND_URL: str = "https://enthusiastic-smile-production-c5ffdceb.up.railway.app/"
-    CORS_ORIGINS: str | None = None
-    BACKEND_URL: str = "https://connectdrive-production.up.railway.app/"
-
+    FRONTEND_URL: str = "https://enthusiastic-smile-production-c5ffdceb.up.railway.app"
+    CORS_ORIGINS: str = "https://enthusiastic-smile-production-c5ffdceb.up.railway.app"
+    BACKEND_URL: str = "https://connectdrive-production.up.railway.app"
+    ENVIRONMENT = "production"
     # Google OAuth (credentials are kept in backend/.env)
     GOOGLE_CLIENT_ID: str | None = None
     GOOGLE_CLIENT_SECRET: str | None = None
