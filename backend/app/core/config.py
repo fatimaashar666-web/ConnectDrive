@@ -28,8 +28,8 @@ class Settings(BaseSettings):
     VEEVO_SMS_WEBHOOK_SECRET: str | None = None
     
     #Application URLs
-    FRONTEND_URL: str = "https://enthusiastic-smile-production-c5ffdceb.up.railway.app"
-    CORS_ORIGINS: str = "https://enthusiastic-smile-production-c5ffdceb.up.railway.app"
+    FRONTEND_URL: str = "https://connect-drive-three.vercel.app/login"
+    CORS_ORIGINS: str = "https://connect-drive-three.vercel.app/login"
     BACKEND_URL: str = "https://connectdrive-production.up.railway.app"
     
     # Google OAuth (credentials are kept in backend/.env)
@@ -47,17 +47,7 @@ class Settings(BaseSettings):
 
     COOKIE_SECURE: bool = True
     COOKIE_SAMESITE: str = "lax"
-    COOKIE_DOMAIN: str | None = None
 
-    @field_validator("COOKIE_DOMAIN", mode="before")
-    @classmethod
-    def normalize_cookie_domain(cls, value: object) -> object:
-        # Railway variables are often set to the literal text "none" to mean
-        # unset. Browsers interpret Domain=none as an invalid cookie domain.
-        if isinstance(value, str) and value.strip().lower() in {"", "none", "null"}:
-            return None
-        return value
-    
     #Identity Verification
     ALLOW_TEST_IDENTITY_VERIFICATION: bool = False
 
