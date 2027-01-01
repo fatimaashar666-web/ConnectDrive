@@ -46,7 +46,7 @@ class Settings(BaseSettings):
     CSRF_COOKIE_NAME: str = "csrf_token"
 
     COOKIE_SECURE: bool = True
-    COOKIE_SAMESITE: str = "lax"
+    COOKIE_SAMESITE: str = "none"
 
     #Identity Verification
     ALLOW_TEST_IDENTITY_VERIFICATION: bool = False
