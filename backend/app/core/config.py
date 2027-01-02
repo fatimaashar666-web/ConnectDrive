@@ -28,8 +28,8 @@ class Settings(BaseSettings):
     VEEVO_SMS_WEBHOOK_SECRET: str | None = None
     
     #Application URLs
-    FRONTEND_URL: str = "https://connect-drive-three.vercel.app/login"
-    CORS_ORIGINS: str = "https://connect-drive-three.vercel.app/login"
+    FRONTEND_URL: str = "https://connect-drive-three.vercel.app"
+    CORS_ORIGINS: str = "https://connect-drive-three.vercel.app"
     BACKEND_URL: str = "https://connectdrive-production.up.railway.app"
     
     # Google OAuth (credentials are kept in backend/.env)
@@ -46,7 +46,8 @@ class Settings(BaseSettings):
     CSRF_COOKIE_NAME: str = "csrf_token"
 
     COOKIE_SECURE: bool = True
-    COOKIE_SAMESITE: str = "none"
+    COOKIE_SAMESITE: str = "none" 
+    COOKIE_DOMAIN: str | None = None
 
     #Identity Verification
     ALLOW_TEST_IDENTITY_VERIFICATION: bool = False

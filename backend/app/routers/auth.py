@@ -163,7 +163,7 @@ async def start_google_login(request: Request):
         max_age=GOOGLE_STATE_MAX_AGE,
         httponly=True,
         secure=settings.COOKIE_SECURE,
-        samesite="lax",
+        samesite="none",
         path="/api/v1/auth/google",
     )
     return response
@@ -189,7 +189,7 @@ async def google_login_callback(
             GOOGLE_STATE_COOKIE,
             path="/api/v1/auth/google",
             secure=settings.COOKIE_SECURE,
-            samesite="lax",
+            samesite="none",
         )
         return response
 
@@ -294,7 +294,7 @@ async def google_login_callback(
         GOOGLE_STATE_COOKIE,
         path="/api/v1/auth/google",
         secure=settings.COOKIE_SECURE,
-        samesite="lax",
+        samesite="none",
     )
     return response
 
